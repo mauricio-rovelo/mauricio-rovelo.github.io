@@ -117,10 +117,13 @@ export function renderSite({ site, works, info, home, write, warn, untranslated 
     const menu = sections.join('').length * 0.6 + sections.length * 1.1 + (sections.length - 1) * 0.3;
     const vars = '--ratio:' + (sideways ? (m.height / m.width).toFixed(4) : ratio(m)) + ';--panel:' + (Number(work.panel) || 1) +
       ';--one:' + measure(site.name).toFixed(2) + ';--two:' + Math.max(measure(head), measure(rest)).toFixed(2) + ';--menu:' + menu.toFixed(2);
+    // software in home.md: the main programs, comma separated, shown under the roles
+    const software = String(home.software || '').split(',').map((name) => name.trim()).filter(Boolean);
     return '<header class="lead" style="' + vars + '"><div class="lead-frame' + (sideways ? ' is-sideways' : '') + '" aria-hidden="true">' +
       (work.loop ? loop(work, true).replace(/ aria-label="[^"]*"/, '') : picture(m, { lazy: false })) + '</div>' +
       '<nav class="top is-labels" aria-label="' + escape(t('Sections')) + '">' + links(path) + '</nav>' +
-      '<div class="lead-name"><h1 class="lead-title"><span>' + escape(head) + '</span> <span>' + escape(rest) + '</span></h1><p class="lead-role">' + label.split(' / ').map((role, i, all) => '<span>' + role + (i < all.length - 1 ? ' /' : '') + '</span>').join(' ') + '</p></div></header>';
+      '<div class="lead-name"><h1 class="lead-title"><span>' + escape(head) + '</span> <span>' + escape(rest) + '</span></h1><p class="lead-role">' + label.split(' / ').map((role, i, all) => '<span>' + role + (i < all.length - 1 ? ' /' : '') + '</span>').join(' ') + '</p>' +
+      (software.length ? '<ul class="lead-software">' + software.map((name) => '<li>' + escape(name) + '</li>').join('') + '</ul>' : '') + '</div></header>';
   }
 
   // Models on their own, lying across the page
@@ -134,7 +137,7 @@ export function renderSite({ site, works, info, home, write, warn, untranslated 
       works.filter((w) => w.category === c).map((w) => '<li><a href="' + at(w.url) + '" data-mark="' + w.id + '"' + (current === w.url ? ' aria-current="page"' : '') + '>' + escape(w.title) + '</a></li>').join('') + '</ul>').join('');
     return '<aside class="side' + (place ? ' ' + place : '') + '">' + '<a class="side-name" href="' + at('/') + '">' + escape(site.name) + '</a>' + '<nav class="side-list" aria-label="' + escape(t('Works')) + '">' + groups +
       '<ul>' + (info ? '<li><a href="' + at('/info/') + '"' + (current === '/info/' ? ' aria-current="page"' : '') + '>' + escape((info.title || t('Info'))) + '</a></li>' : '') +
-      site.links.map((l) => '<li><a href="' + escape(l.href) + '" rel="me">' + escape(l.label) + '</a></li>').join('') + '</ul>' +
+      site.links.map((l) => '<li><a href="' + escape(l.href) + '" rel="me"' + (l.href.startsWith('mailto:') ? ' title="' + escape(l.href.slice(7)) + '"' : '') + '>' + escape(t(l.label)) + '</a></li>').join('') + '</ul>' +
       (others.length && current !== null ? '<ul class="side-langs">' + others.map((l) => '<li>' + switchTo(l, current) + '</li>').join('') + '</ul>' : '') + '</nav></aside>';
   }
 

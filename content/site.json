@@ -10,6 +10,8 @@
     { "slug": "practice", "title": "Professional Practice", "single": "Professional work" }
   ],
   "links": [
-    { "label": "GitHub", "href": "https://github.com/TechnomancerDev" }
+    { "label": "GitHub", "href": "https://github.com/TechnomancerDev" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/mauricio-rique-rovelo/" },
+    { "label": "Email", "href": "mailto:technomancer.dev@gmail.com" }
   ]
 }

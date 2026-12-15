@@ -209,6 +209,10 @@ html.is-open { background: #06062a; }
 }
 .lead-role { padding: 0.25rem 0.6rem; font: 400 clamp(0.75rem, calc(var(--room) / 34.5), 1.125rem)/1.5 var(--mono); }
 .lead-role span { white-space: nowrap; }
+.lead-software { display: flex; flex-wrap: wrap; gap: 0.3rem; font: 400 clamp(0.7rem, calc(var(--room) / 38), 1rem)/1.5 var(--mono); }
+.lead-software li { padding: 0.2rem 0.55rem; background: var(--ink); color: var(--ground); white-space: nowrap; }
+/* On phones the name, roles and software need more height than the artwork gives */
+@media (max-width: 40rem) { .lead { height: max(27rem, min(100svh, calc(100vw / var(--ratio)))); } }
 @container (max-width: 30rem) {
   .lead-title { font-size: calc(var(--room) / (var(--two) + 0.42)); line-height: 1.2; }
   .lead-title span { display: block; }
@@ -239,7 +243,8 @@ html.is-open { background: #06062a; }
 .side.is-below { position: static; max-height: none; padding-block: clamp(2rem, 4vw, 3.5rem); border-top: 3px solid var(--ink); }
 .side.is-below .side-list { display: flex; flex-wrap: wrap; gap: 0 clamp(2rem, 6vw, 6rem); }
 
-.main { min-width: 0; padding: clamp(2rem, 5vw, 5rem) var(--gutter) clamp(4rem, 9vw, 9rem) 0; }
+/* A black rule down the whole page keeps the index apart from the work */
+.main { min-width: 0; padding: clamp(2rem, 5vw, 5rem) var(--gutter) clamp(4rem, 9vw, 9rem); border-left: 3px solid #000; }
 
 .entry { display: grid; }
 .entry + .entry, .rows + .entry { margin-top: clamp(5rem, 11vw, 12rem); }
@@ -425,7 +430,7 @@ figcaption .credit a { color: inherit; }
   .studio { grid-template-columns: minmax(0, 1fr); }
   .side { position: static; order: 2; max-height: none; padding-block: 2rem; border-top: 3px solid var(--ink); }
   .side-list { display: flex; flex-wrap: wrap; gap: 0 2.5rem; }
-  .main { padding-left: var(--gutter); }
+  .main { border-left: 0; }
   .entry > h2, .work-title { font-size: clamp(3.25rem, 16vw, 8rem); }
   .entry.is-tall figure, .entry.is-tall.is-flipped figure { grid-template-columns: minmax(0, 1fr); }
   .entry.is-tall .caption { padding-top: 0.6rem; margin: 0; }
