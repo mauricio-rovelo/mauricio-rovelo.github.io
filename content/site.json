@@ -1,6 +1,6 @@
 {
   "name": "Mauricio Riqué Rovelo",
-  "url": "https://technomancerdev.github.io",
+  "url": "https://mauricio-rovelo.github.io",
   "description": "Mauricio Riqué Rovelo, Game Developer / Creative Technologist / Digital Artist.",
   "categories": [
     { "slug": "art", "title": "Art", "single": "Digital Art" },
@@ -10,8 +10,8 @@
     { "slug": "practice", "title": "Professional Practice", "single": "Professional work" }
   ],
   "links": [
-    { "label": "GitHub", "href": "https://github.com/TechnomancerDev" },
+    { "label": "GitHub", "href": "https://github.com/mauricio-rovelo" },
     { "label": "LinkedIn", "href": "https://www.linkedin.com/in/mauricio-rique-rovelo/" },
-    { "label": "Email", "href": "mailto:technomancer.dev@gmail.com" }
+    { "label": "Email", "href": "mailto:m_riquerovelo@hotmail.com" }
   ]
 }
