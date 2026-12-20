@@ -4,6 +4,8 @@ medium: AR App
 studio: Uay Balam Studios
 role: Game Developer
 year: 2025
+release: Released as Web AR, in the browser with no install
+status: No longer online
 order: 13
 tools: Unity, Zapworks
 link: Watch on Facebook | https://www.facebook.com/reel/1274593424321918

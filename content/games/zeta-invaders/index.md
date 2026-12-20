@@ -4,7 +4,7 @@ year: 2020
 order: 5
 medium: Vertical Shoot 'Em Up
 tools: Unity, C#
-link: Download on itch.io | https://technomancerdev.itch.io/zeta-invaders
+link: Download on itch.io | https://mauriciorovelo.itch.io/zeta-invaders
 ---
 Zeta Invaders is a Fallout-inspired vertical shoot 'em up made in Unity. The player flies a ship over a scrolling desert highway, moving with the WASD keys and firing with the mouse to shoot down flying saucers and falling bombs.
 

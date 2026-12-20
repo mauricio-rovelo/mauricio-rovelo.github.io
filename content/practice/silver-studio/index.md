@@ -3,6 +3,8 @@ title: Silver Studio
 studio: Genies
 role: Unity Developer
 year: 2022–2025
+release: Released by Genies on iOS and Android
+status: No longer on the App Store or Google Play
 order: 15
 tools: Unity, C#, Cinemachine, Mixpanel
 listing: 01.webp, 02.webp, 03.webp

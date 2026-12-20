@@ -1,5 +1,7 @@
 ---
 role: Desarrollo en Unity
+release: Lanzada por Genies en iOS y Android
+status: Ya no está en App Store ni Google Play
 ---
 Parte del equipo fundador de desarrollo de la Genies App: diseño de sus sistemas principales, configuración de su base técnica e integración de plugins de terceros.
 

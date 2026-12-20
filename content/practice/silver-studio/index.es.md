@@ -1,5 +1,7 @@
 ---
 role: Desarrollo en Unity
+release: Lanzada por Genies en iOS y Android
+status: Ya no está en App Store ni Google Play
 ---
 Silver Studio era la app de avatares de Genies, donde las personas personalizaban sus avatares, diseñaban prendas digitales a partir de plantillas y publicaban Looks en un feed.
 

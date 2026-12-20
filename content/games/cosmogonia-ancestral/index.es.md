@@ -3,7 +3,7 @@ medium: Juego de aventuras sobre mitos de la creación
 role: Programación e implementación del nivel inca
 team: Armando Rojano Urízar (Programación e implementación del nivel de Egipto), Paulina Garabeth Avilés Robledo (Programación e implementación del nivel de Grecia), Abraham Ezequiel Ramírez Alba (Ilustraciones) y Luis Enrique Aguilar Hernández (Ilustraciones)
 context: Diseño Multimedia Interactivo II, una materia universitaria
-link: Ver en itch.io | https://technomancerdev.itch.io/cosmogonia-ancestral
+link: Ver en itch.io | https://mauriciorovelo.itch.io/cosmogonia-ancestral
 ---
 Cosmogonía Ancestral es un juego sobre los mitos de la creación de tres culturas antiguas: Egipto, los incas y Grecia. El jugador elige un destino en el mapa del mundo, viaja en el tiempo y juega el nivel de cada cultura, y después pone a prueba lo que aprendió en un cuestionario.
 

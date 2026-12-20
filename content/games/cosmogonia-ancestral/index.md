@@ -7,7 +7,7 @@ role: Programming and Implementation of the Inca Level
 team: Armando Rojano Urízar (Programming and Implementation of the Egypt Level), Paulina Garabeth Avilés Robledo (Programming and Implementation of the Greece Level), Abraham Ezequiel Ramírez Alba (Illustrations) and Luis Enrique Aguilar Hernández (Illustrations)
 tools: Unity
 context: Interactive Multimedia Design II, a university course
-link: View on itch.io | https://technomancerdev.itch.io/cosmogonia-ancestral
+link: View on itch.io | https://mauriciorovelo.itch.io/cosmogonia-ancestral
 list-text: intro
 ---
 Cosmogonía Ancestral ("Ancestral Cosmogony") is a game about the creation myths of three ancient cultures: Egypt, the Incas and Greece. The player picks a destination on the world map, travels back in time and plays each culture's level, then tests what they learned in a quiz.

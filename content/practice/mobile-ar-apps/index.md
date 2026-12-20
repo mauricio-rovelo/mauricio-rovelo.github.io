@@ -2,6 +2,8 @@
 title: Mobile AR Apps
 role: Unity Developer
 year: 2021–2022
+release: Released on iOS and Android
+status: No longer on the App Store or Google Play
 order: 16
 tools: Unity, AR Foundation, Unity MARS, Addressables, AWS
 listing: 01.webp, 02.webp, 03.webp

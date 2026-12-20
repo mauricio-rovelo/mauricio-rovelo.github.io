@@ -3,7 +3,7 @@
   "url": "https://mauricio-rovelo.github.io",
   "description": "Mauricio Riqué Rovelo, Game Developer / Creative Technologist / Digital Artist.",
   "categories": [
-    { "slug": "art", "title": "Art", "single": "Digital Art" },
+    { "slug": "art", "title": "Art", "single": "Digital Art", "home-tools": true },
     { "slug": "3d", "title": "3D / Texturing", "single": "3D asset", "home": false },
     { "slug": "games", "title": "Games", "single": "Game" },
     { "slug": "tools", "title": "Tools", "single": "Tool" },

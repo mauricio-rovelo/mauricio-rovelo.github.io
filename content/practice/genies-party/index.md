@@ -3,6 +3,8 @@ title: Genies App
 studio: Genies
 role: Unity Developer
 year: 2022–2025
+release: Released by Genies on iOS and Android
+status: No longer on the App Store or Google Play
 order: 14
 tools: Unity, C#
 listing: 01.webp, 02.webp, 03.webp

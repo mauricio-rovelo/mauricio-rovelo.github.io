@@ -2,6 +2,8 @@
 title: DNA Rush
 year: 2023–2026
 medium: Educational Browser Game
+release: Published on Legends of Learning, for grades 6–8
+status: Play DNA Rush | https://app.legendsoflearning.com/v3/join/78FC7z4xOtG7rv3j1gJFpg
 studio: Uay Balam Studios
 role: Game Director, Designer and Main Programmer
 team: Eduardo Riqué Rovelo (Game Designer and Character Artist), Sergio Francisco Lazos Díaz (Sound Designer), Manuel Hernández Núñez (Consultant), Ariel Martínez Torres (2D Artist) and Sergio Adrián Núñez Acevedo (Unity Developer)

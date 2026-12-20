@@ -1,6 +1,8 @@
 ---
 title: Apps móviles de RA
 role: Desarrollo en Unity
+release: Lanzadas en iOS y Android
+status: Ya no están en App Store ni Google Play
 ---
 Desarrollo de apps móviles centradas en interacciones de apertura de sobres digitales en realidad aumentada, incluidos sus VFX y sus mecánicas principales.
 

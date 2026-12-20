@@ -1,5 +1,7 @@
 ---
 medium: Juego educativo para navegador
+release: Publicado en Legends of Learning, para 6.º a 8.º grado
+status: Jugar DNA Rush | https://app.legendsoflearning.com/v3/join/78FC7z4xOtG7rv3j1gJFpg
 role: Dirección del juego, diseño y programación principal
 team: Eduardo Riqué Rovelo (Diseño del juego y arte de personajes), Sergio Francisco Lazos Díaz (Diseño de sonido), Manuel Hernández Núñez (Consultoría), Ariel Martínez Torres (Arte 2D) y Sergio Adrián Núñez Acevedo (Desarrollo en Unity)
 game-note: Se ejecuta en el reproductor de Legends of Learning.

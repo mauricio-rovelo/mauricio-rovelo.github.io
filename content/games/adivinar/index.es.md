@@ -1,5 +1,6 @@
 ---
 medium: Juego móvil de realidad aumentada con rompecabezas
+release: Proyecto del diplomado, no se publicó
 role: Desarrollo en Unity
 context: Diplomado en Diseño y Programación de Proyectos Interactivos con RA, Universidad de Guanajuato e IEEE
 ---

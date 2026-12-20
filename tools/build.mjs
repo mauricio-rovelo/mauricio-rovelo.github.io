@@ -19,7 +19,7 @@ const OUT = path.join(ROOT, SERVE ? '.preview' : 'dist');
 const LANGUAGES = path.join(CONTENT, 'languages');
 const ENGLISH = { code: 'en', name: 'English', prefix: '' };
 // Front matter a translation can change. Everything else comes from the English file.
-const TEXT = ['title', 'medium', 'venue', 'city', 'country', 'dates', 'role', 'team', 'context', 'published-for', 'game-note', 'offer', 'credit'];
+const TEXT = ['title', 'medium', 'venue', 'city', 'country', 'dates', 'role', 'team', 'context', 'published-for', 'release', 'status', 'game-note', 'offer', 'credit'];
 
 const IMAGES = /\.(jpe?g|png|webp|avif|gif|svg)$/i;
 const VIDEOS = /\.(mp4|webm)$/i;

@@ -4,7 +4,7 @@ year: 2020
 order: 6
 medium: First-Person Virtual Art Gallery
 tools: Unity (HDRP)
-link: View on itch.io | https://technomancerdev.itch.io/moon-gallery
+link: View on itch.io | https://mauriciorovelo.itch.io/moon-gallery
 ---
 Moon Gallery is a first-person virtual art gallery set inside a base on the Moon, with a planet filling the windows overhead. Visitors walk the halls, stairs and walkways at their own pace and can stop at any piece: a panel fades in with its name and technique, and the video pieces start playing as the visitor walks up to them.
 

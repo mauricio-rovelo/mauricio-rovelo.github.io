@@ -3,6 +3,7 @@ title: AdivinAR
 year: 2021
 order: 2
 medium: Augmented Reality Mobile Game with Puzzles
+release: Course project, not released publicly
 role: Unity Developer
 tools: Unity, Vuforia, C#, Maya, Substance Painter
 context: Diploma in Design and Programming of Interactive Projects with AR, Universidad de Guanajuato and IEEE

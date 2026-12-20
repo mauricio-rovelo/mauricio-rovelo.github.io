@@ -264,7 +264,7 @@ html.is-open { background: #06062a; }
 .entry-side { min-width: 0; padding: 0; color: inherit; font: inherit; }
 .entry-side .prose { margin-top: 1.4rem; max-width: 34em; }
 /* The home page's short intros stop after four lines */
-.entry-side .prose.is-brief p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.entry-side .prose.is-brief p:not(.software) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .entry.is-tall.is-flipped figure { grid-template-columns: minmax(0, 1fr) minmax(0, min(62%, calc(120svh * var(--ratio)))); }
 /* Titles always start at the left; a caption beside an artwork on the right sits against it */
 .entry.is-tall.is-flipped .caption { text-align: right; }
@@ -312,6 +312,14 @@ figcaption .credit a { color: inherit; }
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+/* Where a work came out and whether it is still there, read before the rest of the work */
+.release { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; margin-top: 0.75rem; color: var(--ink); font: 400 var(--small)/1.5 var(--mono); }
+.release .status { padding: 0.05rem 0.55rem; border: 1px solid currentColor; white-space: nowrap; }
+/* A work that can still be played or used: its status is the way in */
+.release a.status { background: var(--ink); color: var(--ground); text-decoration: none; }
+.release a.status:hover { border-color: var(--text); background: var(--text); }
+.work-title + .release { margin-top: 1rem; }
+.entry.is-tall.is-flipped .entry-side:not(:has(.prose)) .release { justify-content: flex-end; }
 .draft { margin-top: 0.75rem; color: var(--muted); font: 400 var(--small)/1.5 var(--mono); }
 .work { padding: clamp(2rem, 4vw, 4rem) var(--gutter) clamp(3rem, 6vw, 6rem); }
 .work.has-poster { padding-top: var(--gutter); }

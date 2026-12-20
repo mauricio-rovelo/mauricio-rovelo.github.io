@@ -148,6 +148,21 @@ export function renderSite({ site, works, info, home, write, warn, untranslated 
     return { html: picture(m, { alt: work.title }), shape: m, height: m.height };
   }
 
+  // release: where the work came out; status: whether it can still be found there, written like a
+  // link ("Play DNA Rush | https://...") when it can. Both lead the work, on its page and in the
+  // lists, so a reader learns them first
+  const released = (work, tag) => {
+    if (!work.release && !work.status) return '';
+    const [status, href] = String(work.status || '').split('|').map((part) => part.trim());
+    return '<' + tag + ' class="release">' + (work.release ? '<span>' + escape(work.release) + '</span>' + (status ? ' ' : '') : '') +
+      (status ? href ? '<a class="status" href="' + escape(href) + '">' + escape(status) + '</a>' : '<span class="status">' + escape(status) + '</span>' : '') + '</' + tag + '>';
+  };
+
+  // In a section marked "home-tools" in site.json, a work's short intro on the home page is
+  // followed by a paragraph naming the software it was made with, taken from its tools
+  const software = (work) => work.category['home-tools'] && work.tools ? '<p class="software"' + (spoken(work) ? ' lang="' + lang.code + '"' : '') + '>' +
+    escape(t('Made with') + ' ' + new Intl.ListFormat(english ? 'en-GB' : lang.code, { type: 'conjunction' }).format(String(work.tools).split(',').map((name) => name.trim()).filter(Boolean))) + '.</p>' : '';
+
   // On the home page an entry shows only the opening paragraph of its text, a few lines long; the
   // rest waits on the work's page
   function entry(work, index, brief = false) {
@@ -167,13 +182,15 @@ export function renderSite({ site, works, info, home, write, warn, untranslated 
     // list-text: intro shows only the text before the first heading; the rest stays on the work's page
     const body = work['list-text'] === 'intro' ? work.body.split(/^#/m)[0] : work.body;
     const full = body.split('\n').filter((line) => !line.startsWith('![')).join('\n').trim();
-    const text = work.draft ? '' : brief ? (full.split(/\n\s*\n/).find((part) => part.trim() && !part.trim().startsWith('#')) || '').trim() : full;
+    const paragraphs = full.split(/\n\s*\n/).map((part) => part.trim()).filter((part) => part && !part.startsWith('#'));
+    // Where the software follows, the whole description runs on, so the intro always trails off first
+    const text = work.draft ? '' : brief ? (work.category['home-tools'] && work.tools ? paragraphs.join(' ') : paragraphs[0] || '') : full;
     return '<article class="entry' + (shape < 1.05 ? ' is-tall' : '') + (index % 2 ? ' is-flipped' : '') + '" data-entry="' + work.id + '"><h2><a href="' + at(work.url) + '">' + escape(work.title) + '</a></h2>' +
       '<figure style="--ratio:' + shape.toFixed(4) + (cap ? ';--cap:' + cap + 'px' : '') + '"><a class="frame' + (parts.length > 1 ? ' is-set' : '') + '" href="' + at(work.url) + '" tabindex="-1">' + art + '</a>' +
-      '<figcaption class="entry-side"><span class="caption"><a href="' + at(work.url) + '">' + escape(work.title) + '</a>' + escape(work.year ? ', ' + work.year : '') + escape(work.medium || work.venue ? '. ' + join([work.medium, work.venue, work.city, work.country]) : '') + '</span>' +
+      '<figcaption class="entry-side"><span class="caption"><a href="' + at(work.url) + '">' + escape(work.title) + '</a>' + escape(work.year ? ', ' + work.year : '') + escape(work.medium || work.venue ? '. ' + join([work.medium, work.venue, work.city, work.country]) : '') + '</span>' + released(work, 'span') +
       // Pictures by others carry their credit wherever they appear
       (work.credit && !picks.length ? '<span class="credit">' + local(inline(work.credit)) + '</span>' : '') +
-      (text ? '<div class="prose' + (brief ? ' is-brief' : '') + '"' + spoken(work) + '>' + local(markdown(text)) + '</div>' : '') + '</figcaption></figure></article>';
+      (text ? '<div class="prose' + (brief ? ' is-brief' : '') + '"' + spoken(work) + '>' + local(markdown(text)) + (brief ? software(work) : '') + '</div>' : '') + '</figcaption></figure></article>';
   }
 
   const row = (work) => '<a href="' + at(work.url) + '" data-entry="' + work.id + '">' + escape(work.title) + '<small>' + escape(join([work.studio || single(work), work.sortYear ? work.year : ''])) + '</small></a>';
@@ -285,7 +302,7 @@ export function renderSite({ site, works, info, home, write, warn, untranslated 
       description: work.body.trim().split('\n')[0].replace(/[*_`#>\[\]]|\(.*?\)/g, '').trim().replace(/^(.{60,200}?[.!?]) .*$/, '$1'), image: work.still ? work.still.src : '',
       body: (has3d ? poster({ path: work.url, lines: work.title, lead: work, label: '<a href="' + at('/') + '">' + escape(site.name) + '</a>', foot: '<span>' + escape(join([single(work), work.year])) + '</span><span class="hint">' + escape(t('Drag to turn')) + '</span>' }) : '') +
         '<main class="work' + (has3d ? ' has-poster' : '') + '" id="content"><article>' +
-        (has3d ? '' : '<h1 class="work-title">' + escape(work.title) + '</h1>') + (work.draft ? '<p class="draft">' + escape(t('Placeholder, details to come')) + '</p>' : '') +
+        (has3d ? '' : '<h1 class="work-title">' + escape(work.title) + '</h1>') + released(work, 'p') + (work.draft ? '<p class="draft">' + escape(t('Placeholder, details to come')) + '</p>' : '') +
         '<div class="work-parts' + (media.length === 1 && shapes[0] < 1.05 ? ' is-beside' : '') + '">' +
         (media.length ? '<div class="shots' + (layout ? ' ' + layout[0] : '') + '"' + (look ? ' style="' + look + '"' : '') + '>' + media.join('') + '</div>' : '') +
         '<div class="work-body' + (text ? ' has-text' : '') + '">' + (text || actions.length ? '<div class="prose"' + spoken(work) + '>' + text +
