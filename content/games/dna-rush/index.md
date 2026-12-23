@@ -2,7 +2,8 @@
 title: DNA Rush
 year: 2023–2026
 medium: Educational Browser Game
-release: Published on Legends of Learning, for grades 6–8
+release: Published on Legends of Learning and distributed to schools across the United States, for grades 6–8
+release-first: yes
 status: Play DNA Rush | https://app.legendsoflearning.com/v3/join/78FC7z4xOtG7rv3j1gJFpg
 studio: Uay Balam Studios
 role: Game Director, Designer and Main Programmer

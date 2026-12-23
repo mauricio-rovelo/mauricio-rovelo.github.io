@@ -154,7 +154,7 @@ export function renderSite({ site, works, info, home, write, warn, untranslated 
   const released = (work, tag) => {
     if (!work.release && !work.status) return '';
     const [status, href] = String(work.status || '').split('|').map((part) => part.trim());
-    return '<' + tag + ' class="release">' + (work.release ? '<span>' + escape(work.release) + '</span>' + (status ? ' ' : '') : '') +
+    return '<' + tag + ' class="release' + (work['release-first'] ? ' is-first' : '') + '">' + (work.release ? '<span>' + escape(work.release) + '</span>' + (status ? ' ' : '') : '') +
       (status ? href ? '<a class="status" href="' + escape(href) + '">' + escape(status) + '</a>' : '<span class="status">' + escape(status) + '</span>' : '') + '</' + tag + '>';
   };
 
@@ -186,8 +186,10 @@ export function renderSite({ site, works, info, home, write, warn, untranslated 
     // Where the software follows, the whole description runs on, so the intro always trails off first
     const text = work.draft ? '' : brief ? (work.category['home-tools'] && work.tools ? paragraphs.join(' ') : paragraphs[0] || '') : full;
     return '<article class="entry' + (shape < 1.05 ? ' is-tall' : '') + (index % 2 ? ' is-flipped' : '') + '" data-entry="' + work.id + '"><h2><a href="' + at(work.url) + '">' + escape(work.title) + '</a></h2>' +
+      // release-first: the release line leads the entry, under its title, instead of following the picture
+      (work['release-first'] ? released(work, 'p') : '') +
       '<figure style="--ratio:' + shape.toFixed(4) + (cap ? ';--cap:' + cap + 'px' : '') + '"><a class="frame' + (parts.length > 1 ? ' is-set' : '') + '" href="' + at(work.url) + '" tabindex="-1">' + art + '</a>' +
-      '<figcaption class="entry-side"><span class="caption"><a href="' + at(work.url) + '">' + escape(work.title) + '</a>' + escape(work.year ? ', ' + work.year : '') + escape(work.medium || work.venue ? '. ' + join([work.medium, work.venue, work.city, work.country]) : '') + '</span>' + released(work, 'span') +
+      '<figcaption class="entry-side"><span class="caption"><a href="' + at(work.url) + '">' + escape(work.title) + '</a>' + escape(work.year ? ', ' + work.year : '') + escape(work.medium || work.venue ? '. ' + join([work.medium, work.venue, work.city, work.country]) : '') + '</span>' + (work['release-first'] ? '' : released(work, 'span')) +
       // Pictures by others carry their credit wherever they appear
       (work.credit && !picks.length ? '<span class="credit">' + local(inline(work.credit)) + '</span>' : '') +
       (text ? '<div class="prose' + (brief ? ' is-brief' : '') + '"' + spoken(work) + '>' + local(markdown(text)) + (brief ? software(work) : '') + '</div>' : '') + '</figcaption></figure></article>';

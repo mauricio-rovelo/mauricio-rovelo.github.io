@@ -319,6 +319,9 @@ figcaption .credit a { color: inherit; }
 .release a.status { background: var(--ink); color: var(--ground); text-decoration: none; }
 .release a.status:hover { border-color: var(--text); background: var(--text); }
 .work-title + .release { margin-top: 1rem; }
+/* A release worth leading with: larger, between the title and the picture */
+.release.is-first { gap: 0.6rem 1rem; font-size: clamp(1.0625rem, 1.6vw, 1.5rem); text-wrap: balance; }
+.entry > .release.is-first { margin: 0.6rem 0 1.4rem; }
 .entry.is-tall.is-flipped .entry-side:not(:has(.prose)) .release { justify-content: flex-end; }
 .draft { margin-top: 0.75rem; color: var(--muted); font: 400 var(--small)/1.5 var(--mono); }
 .work { padding: clamp(2rem, 4vw, 4rem) var(--gutter) clamp(3rem, 6vw, 6rem); }
