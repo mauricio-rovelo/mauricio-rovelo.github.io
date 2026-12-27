@@ -27,10 +27,11 @@ function embed(url, t) {
 }
 
 // A game hosted elsewhere: its cover stands in until the reader chooses to play,
-// so the player only loads on request
+// so the player only loads on request. game-embed: no is for a game that will not run inside
+// another site's page; its cover is then a plain link to it
 function game(work, t) {
   const art = work.still ? picture(work.still, { alt: work.title, lazy: false }) : '';
-  return '<figure class="shot" style="--ratio:1.7778"><div class="embed game" data-game="' + escape(work.game) + '" data-title="' + escape(work.title) + '"' + (work['game-crop'] ? ' data-crop="' + escape(work['game-crop']) + '"' : '') + '>' +
+  return '<figure class="shot" style="--ratio:1.7778"><div class="embed game"' + (work['game-embed'] === 'no' ? '' : ' data-game="' + escape(work.game) + '" data-title="' + escape(work.title) + '"') + (work['game-crop'] ? ' data-crop="' + escape(work['game-crop']) + '"' : '') + '>' +
     '<a class="game-start" href="' + escape(work.game) + '">' + art + '<span class="game-label">' + escape(t('Play')) + ' ' + escape(work.title) + '</span></a></div>' +
     (work['game-note'] ? '<figcaption>' + escape(work['game-note']) + '</figcaption>' : '') + '</figure>';
 }

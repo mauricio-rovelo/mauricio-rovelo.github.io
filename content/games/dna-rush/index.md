@@ -4,16 +4,16 @@ year: 2023–2026
 medium: Educational Browser Game
 release: Published on Legends of Learning and distributed to schools across the United States, for grades 6–8
 release-first: yes
-status: Play DNA Rush | https://app.legendsoflearning.com/v3/join/78FC7z4xOtG7rv3j1gJFpg
+status: Play DNA Rush | https://www.free-learning-games.com/en/game/3807
 studio: Uay Balam Studios
 role: Game Director, Designer and Main Programmer
 team: Eduardo Riqué Rovelo (Game Designer and Character Artist), Sergio Francisco Lazos Díaz (Sound Designer), Manuel Hernández Núñez (Consultant), Ariel Martínez Torres (2D Artist) and Sergio Adrián Núñez Acevedo (Unity Developer)
 tools: Unity 6, C#, HLSL, Legends of Learning SDK
 order: 1
-game: https://app.legendsoflearning.com/v3/join/78FC7z4xOtG7rv3j1gJFpg
-game-crop: 1600 1000 84 105.75 1432 805.5
+game: https://www.free-learning-games.com/en/game/3807
+game-embed: no
 game-note: Runs in the Legends of Learning player.
-link: Legends of Learning | https://www.legendsoflearning.com/learning-objectives/gene-mutations/
+link: Legends of Learning | https://www.free-learning-games.com/en/game/3807
 list-text: intro
 ---
 DNA Rush turns the structure of DNA into a puzzle. Players spin wheels inspired by cell structures to choose nucleotides, match each one with its pair as in real DNA, and build the strand from the bottom up before a descending barrier catches them.
